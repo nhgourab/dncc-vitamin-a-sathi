@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nhgourab.github.io/dncc-vitamin-a-2026/sitemap.xml
+Sitemap: https://nhgourab.github.io/dncc-vitamin-a-sathi/sitemap.xml
