@@ -1429,8 +1429,13 @@
         document.getElementById(`admin-tab-${k}`).classList.toggle('hidden', k !== target);
       });
       if (target === 'chat') {
-        loadChatThreads();
-        renderAdminChatThreads();
+        if (typeof sb !== 'undefined' && sb && typeof sbSyncAdminChats === 'function') {
+          renderAdminChatThreads();
+          sbSyncAdminChats();
+        } else {
+          loadChatThreads();
+          renderAdminChatThreads();
+        }
       }
     }
 
@@ -2190,7 +2195,11 @@
           .from('chat_threads')
           .select('*')
           .order('updated_at', { ascending: false });
-        if (tErr || !threads) return;
+        if (tErr) {
+          console.error('Supabase chat_threads fetch error:', tErr);
+          return;
+        }
+        if (!threads) return;
         const { data: msgs } = await sb
           .from('chat_messages')
           .select('*')
@@ -2208,6 +2217,7 @@
           unreadForUser: th.unread_for_user || 0,
           messages: byThread[th.id] || []
         }));
+        safeSave('dncc_va_chat_threads', state.chatThreads);
         updateChatBadges();
         if (state.role) renderAdminChatThreads();
       } catch (e) {}
@@ -2248,17 +2258,27 @@
       try {
         const vName = document.getElementById('chat-visitor-name').value.trim() || state.visitorName || 'অভিভাবক';
         const nowIso = new Date().toISOString();
-        await sb.from('chat_threads').upsert({
+        const { error: thErr } = await sb.from('chat_threads').upsert({
           id: state.visitorSid,
           visitor_name: vName,
           unread_for_admin: 1,
           updated_at: nowIso
-        });
-        await sb.from('chat_messages').insert({
+        }, { onConflict: 'id' });
+        if (thErr) {
+          console.error('Supabase chat_threads upsert error:', thErr);
+          showToast('চ্যাট সার্ভারে পাঠাতে সমস্যা হয়েছে: ' + thErr.message, 'error');
+          return;
+        }
+        const { error: msgErr } = await sb.from('chat_messages').insert({
           thread_id: state.visitorSid,
           sender: 'user',
           text
         });
+        if (msgErr) {
+          console.error('Supabase chat_messages insert error:', msgErr);
+          showToast('বার্তা সেভ হয়নি: ' + msgErr.message, 'error');
+          return;
+        }
         const auto = getQuickBotReply(text);
         if (auto) {
           await sb.from('chat_messages').insert({
@@ -2267,6 +2287,7 @@
             text: auto
           });
         }
+        if (state.role) sbSyncAdminChats();
       } catch (e) {}
     };
 
@@ -2413,7 +2434,7 @@
         }
       });
 
-      // Sync Admin Live Chat reply & delete to Supabase
+      // Sync Admin Live Chat reply & delete to Supabase (capture phase so text isn't cleared first!)
       const replyForm = document.getElementById('adm-chat-reply-form');
       if (replyForm) {
         replyForm.addEventListener('submit', async (e) => {
@@ -2422,15 +2443,45 @@
           const txt = inp.value.trim();
           const tid = state.activeAdminThreadId;
           if (!txt || !tid) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          inp.value = '';
+          const nowIso = new Date().toISOString();
+          // Optimistic UI update
+          const t = state.chatThreads.find(x => x.id === tid);
+          if (t) {
+            t.messages.push({ sender: 'admin', text: txt, ts: nowIso });
+            t.updatedAt = nowIso;
+            t.unreadForAdmin = 0;
+            t.unreadForUser = (t.unreadForUser || 0) + 1;
+            state.chatThreads = [t, ...state.chatThreads.filter(x => x.id !== t.id)];
+            saveChatThreads();
+            renderAdminChatThreads();
+            renderPublicChat();
+          }
           try {
-            await sb.from('chat_messages').insert({ thread_id: tid, sender: 'admin', text: txt });
+            const { error: mErr } = await sb.from('chat_messages').insert({ thread_id: tid, sender: 'admin', text: txt });
+            if (mErr) {
+              showToast('রিপ্লাই সেভ হয়নি: ' + mErr.message, 'error');
+              return;
+            }
             await sb.from('chat_threads').update({
               unread_for_admin: 0,
-              updated_at: new Date().toISOString()
+              updated_at: nowIso
             }).eq('id', tid);
-          } catch (ex) {}
-        });
+            showToast('রিপ্লাই পাঠানো হয়েছে!');
+          } catch (ex) {
+            showToast('রিপ্লাই পাঠাতে সমস্যা হয়েছে', 'error');
+          }
+        }, true);
       }
+
+      // Reliable 4-second auto-sync fallback for live chat
+      setInterval(() => {
+        if (!sb) return;
+        if (state.role) sbSyncAdminChats();
+        if (state.chatOpen) sbSyncVisitorChat();
+      }, 4000);
 
       document.getElementById('adm-chat-refresh-btn').addEventListener('click', () => {
         if (sb) sbSyncAdminChats();
