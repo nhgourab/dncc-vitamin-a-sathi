@@ -2204,13 +2204,19 @@
           .order('updated_at', { ascending: false });
         if (tErr) {
           console.error('Supabase chat_threads fetch error:', tErr);
+          if (state.role) showToast('ইনবক্স লোড হয়নি: ' + tErr.message, 'error');
           return;
         }
         if (!threads) return;
-        const { data: msgs } = await sb
+        const { data: msgs, error: mErr } = await sb
           .from('chat_messages')
           .select('*')
           .order('created_at', { ascending: true });
+        if (mErr) {
+          console.error('Supabase chat_messages fetch error:', mErr);
+          if (state.role) showToast('মেসেজ লোড হয়নি: ' + mErr.message, 'error');
+          return;
+        }
         const byThread = {};
         (msgs || []).forEach(m => {
           if (!byThread[m.thread_id]) byThread[m.thread_id] = [];
