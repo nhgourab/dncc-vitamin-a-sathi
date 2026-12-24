@@ -2500,12 +2500,27 @@
         if (sb) sbSyncAdminChats();
       });
 
-      document.getElementById('adm-chat-delete-thread').addEventListener('click', async () => {
-        if (!sb || !state.activeAdminThreadId) return;
+      document.getElementById('adm-chat-delete-thread').addEventListener('click', async (e) => {
+        const tid = state.activeAdminThreadId;
+        if (!tid) return;
+        if (!sb) return; // let original local handler run
+        e.preventDefault();
+        e.stopImmediatePropagation();
         try {
-          await sb.from('chat_threads').delete().eq('id', state.activeAdminThreadId);
-        } catch (ex) {}
-      });
+          const { error: dErr } = await sb.from('chat_threads').delete().eq('id', tid);
+          if (dErr) {
+            showToast('থ্রেড মুছতে সমস্যা হয়েছে: ' + dErr.message, 'error');
+            return;
+          }
+          state.chatThreads = state.chatThreads.filter(x => x.id !== tid);
+          state.activeAdminThreadId = null;
+          saveChatThreads();
+          renderAdminChatThreads();
+          showToast('কথোপকথন স্থায়ীভাবে মুছে ফেলা হয়েছে');
+        } catch (ex) {
+          showToast('থ্রেড মুছতে সমস্যা হয়েছে', 'error');
+        }
+      }, true);
 
       // Sync Center Add/Edit/Delete to Supabase when authenticated
       const centerForm = document.getElementById('adm-center-form');
