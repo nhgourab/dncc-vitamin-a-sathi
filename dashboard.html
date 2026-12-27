@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ডিএনসিসি ভিটামিন 'এ' সাথী — লাইভ ড্যাশবোর্ড ও জিও-হাজিরা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #046a38;
+      --primary-dark: #024a28;
+      --primary-light: #0d8a4c;
+      --accent: #f5a623;
+      --blue: #106ec6;
+      --blue-bg: #edf5ff;
+      --red: #cc222c;
+      --red-bg: #fff0f1;
+      --bg: #f3f8f5;
+      --card: #ffffff;
+      --border: #d4e6da;
+      --text: #122a1f;
+      --muted: #506b5d;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(4, 60, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 4px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+    .brand p { font-size: 0.8rem; opacity: 0.92; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: #0c5aa3; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #a81a22; }
+    .btn-gold { background: var(--accent); color: var(--primary-dark); }
+    .btn-gold:hover { background: #e39514; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #eef7f1; }
+    .btn-ghost-white {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 14px 42px; }
+
+    /* Login Card */
+    .login-wrap {
+      min-height: calc(100vh - 82px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(4, 60, 32, 0.12);
+      overflow: hidden;
+    }
+    .login-head {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 20px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .login-head img {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+    .login-head h2 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.35rem;
+    }
+    .login-head p { font-size: 0.86rem; opacity: 0.92; margin-top: 4px; }
+    .login-body { padding: 22px; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--primary);
+    }
+    .kpi.blue::before { background: var(--blue); }
+    .kpi.red::before { background: var(--red); }
+    .kpi.gold::before { background: var(--accent); }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+    .kpi.blue .kpi-val { color: var(--blue); }
+    .kpi.red .kpi-val { color: var(--red); }
+    .kpi-sub { font-size: 0.79rem; color: var(--muted); }
+    .prog {
+      height: 8px;
+      background: #e6efe9;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .prog > span {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .kpi.blue .prog > span { background: var(--blue); }
+    .kpi.red .prog > span { background: var(--red); }
+    .kpi.gold .prog > span { background: var(--accent); }
+
+    /* Filters */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Form Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .gps-box {
+      background: #eef8f2;
+      border: 1.5px dashed #74b890;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gps-status { font-size: 0.85rem; color: var(--primary-dark); }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .pill-none { background: #edf1ef; color: #56635c; }
+    .pill-running { background: #fff4d8; color: #8c5a00; }
+    .pill-completed { background: #dcf5e6; color: #056839; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e3efe7;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf6f0;
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fcf9; }
+
+    .blue-box {
+      background: var(--blue-bg);
+      border: 1px solid #bdd9f8;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .red-box {
+      background: var(--red-bg);
+      border: 1px solid #f5c2c6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.24);
+      z-index: 120;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.err { background: var(--red); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 28, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Dhaka_North_City_Corporation_Logo.svg" alt="DNCC" />
+        <div>
+          <h1>ডিএনসিসি ভিটামিন 'এ' সাথী</h1>
+          <p>লাইভ ড্যাশবোর্ড, জিও-হাজিরা ও রিপোর্ট পোর্টাল</p>
+        </div>
+      </div>
+      <div class="top-actions" id="headerActions">
+        <a href="index.html" class="btn btn-ghost-white btn-sm">মূল ওয়েব অ্যাপ</a>
+        <span class="role-badge hidden" id="userBadge"></span>
+        <button class="btn btn-ghost-white btn-sm hidden" id="logoutBtn">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Dhaka_North_City_Corporation_Logo.svg" alt="DNCC" />
+        <h2>ড্যাশবোর্ড লগইন</h2>
+        <p>স্বাস্থ্য বিভাগ, ঢাকা উত্তর সিটি কর্পোরেশন</p>
+      </div>
+      <form id="loginForm" class="login-body">
+        <div class="field">
+          <label for="loginUser">ইউজারনেম অথবা ইমেইল</label>
+          <input id="loginUser" class="input" type="text" placeholder="যেমন: zone1, officer অথবা admin" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="loginPass">পাসওয়ার্ড</label>
+          <input id="loginPass" class="input" type="password" placeholder="আপনার পাসওয়ার্ড লিখুন" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%; padding:11px;">লগইন করুন</button>
+        <p class="muted" id="loginError" style="color:var(--red); margin-top:10px; text-align:center;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP VIEW -->
+  <main id="appView" class="container hidden">
+
+    <!-- ROLE TABS -->
+    <div class="tabs" id="roleTabs"></div>
+
+    <!-- ============ ZONE ENTRY TAB ============ -->
+    <section id="tabZoneEntry" class="hidden">
+      <div class="kpi-grid" id="zoneMiniKpis"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="zoneFormTitle">টিকাকেন্দ্র জিও-হাজিরা ও রিপোর্ট জমা</span>
+          <span class="status-pill pill-none" id="selectedCenterStatus">কেন্দ্র নির্বাচন করুন</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="entryDate">ক্যাম্পেইনের তারিখ</label>
+            <input type="date" id="entryDate" class="input" value="2026-12-29" />
+          </div>
+          <div class="field">
+            <label for="entryWard">ওয়ার্ড নির্বাচন করুন</label>
+            <select id="entryWard" class="select"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="entryCenter">টিকাকেন্দ্র নির্বাচন করুন</label>
+          <select id="entryCenter" class="select"></select>
+        </div>
+
+        <!-- LIVE GEOLOCATION CAPTURE -->
+        <div class="gps-box">
+          <div class="gps-status" id="gpsStatus">
+            <strong>জিও লোকেশন (GPS):</strong> এখনও নেওয়া হয়নি।
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="getGpsBtn">📍 বর্তমান লোকেশন নিন</button>
+        </div>
+
+        <!-- WORKERS -->
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="w1Name">কর্মী ১-এর নাম</label>
+            <input type="text" id="w1Name" class="input" placeholder="প্রথম কর্মীর নাম" />
+          </div>
+          <div class="field">
+            <label for="w1Phone">কর্মী ১-এর মোবাইল নম্বর</label>
+            <input type="tel" id="w1Phone" class="input" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="w2Name">কর্মী ২-এর নাম (ঐচ্ছিক)</label>
+            <input type="text" id="w2Name" class="input" placeholder="দ্বিতীয় কর্মীর নাম" />
+          </div>
+          <div class="field">
+            <label for="w2Phone">কর্মী ২-এর মোবাইল নম্বর (ঐচ্ছিক)</label>
+            <input type="tel" id="w2Phone" class="input" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+
+        <!-- TARGETS (OPTIONAL) & ACHIEVEMENT -->
+        <div class="form-grid-2" style="margin-bottom:14px;">
+          <div class="blue-box">
+            <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">৬ মাস থেকে ১ বছরের কম শিশু (নীল)</div>
+            <div class="field">
+              <label for="t6_11">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
+              <input type="number" id="t6_11" class="input" min="0" placeholder="0" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="a6_11">অর্জন (রিপোর্ট জমার সময়)</label>
+              <input type="number" id="a6_11" class="input" min="0" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="red-box">
+            <div style="font-weight:700; color:var(--red); margin-bottom:8px;">১ বছর থেকে ৫ বছরের কম শিশু (লাল)</div>
+            <div class="field">
+              <label for="t12_59">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
+              <input type="number" id="t12_59" class="input" min="0" placeholder="0" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="a12_59">অর্জন (রিপোর্ট জমার সময়)</label>
+              <input type="number" id="a12_59" class="input" min="0" placeholder="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="entryNotes">মন্তব্য (ঐচ্ছিক)</label>
+          <input type="text" id="entryNotes" class="input" placeholder="যেকোনো জরুরি তথ্য বা মন্তব্য" />
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="checkInBtn">▶ কেন্দ্র শুরু (জিও-হাজিরা)</button>
+          <button type="button" class="btn btn-primary" id="checkOutBtn">✔ কেন্দ্র শেষ ও রিপোর্ট জমা</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW & REPORTS TAB (OFFICER / ADMIN / ZONE LIST) ============ -->
+    <section id="tabOverview" class="hidden">
+
+      <!-- FILTERS -->
+      <div class="card">
+        <div class="filter-bar">
+          <div class="field" style="margin-bottom:0;">
+            <label for="fltDate">তারিখ</label>
+            <input type="date" id="fltDate" class="input" value="2026-12-29" />
+          </div>
+          <div class="field" style="margin-bottom:0;" id="fltZoneWrap">
+            <label for="fltZone">জোন</label>
+            <select id="fltZone" class="select"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="fltWard">ওয়ার্ড</label>
+            <select id="fltWard" class="select"></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="fltStatus">অবস্থা</label>
+            <select id="fltStatus" class="select">
+              <option value="all">সবগুলো</option>
+              <option value="running">চলমান</option>
+              <option value="completed">সম্পন্ন</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="fltSearch">খুঁজুন</label>
+            <input type="text" id="fltSearch" class="input" placeholder="কেন্দ্র / কর্মী / মোবাইল" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">🔄 রিফ্রেশ</button>
+            <button type="button" class="btn btn-primary btn-sm" id="csvBtn">📥 CSV</button>
+            <button type="button" class="btn btn-gold btn-sm hidden" id="editTargetsBtn">🎯 লক্ষ্যমাত্রা</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid" id="mainKpis"></div>
+
+      <!-- ZONE SUMMARY TABLE (Officer / Admin only) -->
+      <div class="card hidden" id="zoneSummaryCard">
+        <div class="card-title">
+          <span>জোন ভিত্তিক সারসংক্ষেপ</span>
+          <label class="muted" style="display:flex; align-items:center; gap:6px; font-weight:500;">
+            <input type="checkbox" id="autoRefreshChk" checked /> প্রতি ২০ সেকেন্ডে অটো-রিফ্রেশ
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>জোন</th>
+                <th>মোট কেন্দ্র</th>
+                <th>চলমান</th>
+                <th>সম্পন্ন</th>
+                <th>অর্জন (৬–১১ মাস)</th>
+                <th>অর্জন (১–৫ বছর)</th>
+                <th>মোট অর্জন</th>
+                <th>লক্ষ্যমাত্রা</th>
+                <th>অর্জনের %</th>
+              </tr>
+            </thead>
+            <tbody id="zoneSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DETAILED REPORTS TABLE -->
+      <div class="card">
+        <div class="card-title">
+          <span>বিস্তারিত জিও-হাজিরা ও রিপোর্ট তালিকা</span>
+          <span class="muted" id="reportCountLbl"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>জোন / ওয়ার্ড</th>
+                <th>টিকাকেন্দ্র</th>
+                <th>কর্মী ও মোবাইল</th>
+                <th>অবস্থা</th>
+                <th>শুরু (GPS)</th>
+                <th>শেষ (GPS)</th>
+                <th>লক্ষ্যমাত্রা</th>
+                <th>অর্জন (নীল / লাল)</th>
+                <th id="actionColHead" class="hidden">অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="reportsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN EDIT REPORT MODAL -->
+  <div class="modal-bg" id="editModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>রিপোর্ট এডিট করুন (আইটি এডমিন)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editModal')">✕</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <p id="editCenterLabel" style="font-weight:700; color:var(--primary-dark); margin-bottom:12px;"></p>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>অবস্থা</label>
+            <select id="editStatus" class="select">
+              <option value="running">চলমান</option>
+              <option value="completed">সম্পন্ন</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>মন্তব্য</label>
+            <input type="text" id="editNotes" class="input" />
+          </div>
+          <div class="field">
+            <label>কর্মী ১-এর নাম</label>
+            <input type="text" id="editW1Name" class="input" />
+          </div>
+          <div class="field">
+            <label>কর্মী ১-এর মোবাইল</label>
+            <input type="tel" id="editW1Phone" class="input" />
+          </div>
+          <div class="field">
+            <label>কর্মী ২-এর নাম</label>
+            <input type="text" id="editW2Name" class="input" />
+          </div>
+          <div class="field">
+            <label>কর্মী ২-এর মোবাইল</label>
+            <input type="tel" id="editW2Phone" class="input" />
+          </div>
+          <div class="field">
+            <label>লক্ষ্যমাত্রা (৬–১১ মাস)</label>
+            <input type="number" id="editT6" class="input" min="0" />
+          </div>
+          <div class="field">
+            <label>অর্জন (৬–১১ মাস)</label>
+            <input type="number" id="editA6" class="input" min="0" />
+          </div>
+          <div class="field">
+            <label>লক্ষ্যমাত্রা (১–৫ বছর)</label>
+            <input type="number" id="editT12" class="input" min="0" />
+          </div>
+          <div class="field">
+            <label>অর্জন (১–৫ বছর)</label>
+            <input type="number" id="editA12" class="input" min="0" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('editModal')">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN TARGETS MODAL -->
+  <div class="modal-bg" id="targetsModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>লক্ষ্যমাত্রা আপডেট (আইটি এডমিন)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('targetsModal')">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:12px;">সব জোন মিলিয়ে মোট লক্ষ্যমাত্রা ডিফল্টভাবে সেট করা আছে। চাইলে প্রতিটি জোনের আলাদা লক্ষ্যমাত্রাও নির্ধারণ করতে পারেন।</p>
+      <div id="targetsFormList"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('targetsModal')">বন্ধ করুন</button>
+        <button type="button" class="btn btn-primary" id="saveTargetsBtn">সব সংরক্ষণ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ======= SUPABASE CONFIG (আপনার বিদ্যমান প্রজেক্টের সাথে যুক্ত) =======
+    const SUPABASE_URL = 'https://exilrmkuimdtkszexeqk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_5FW_mD848d74I6x_hJ7Vzg_x4Pio7ra';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Default overall targets (all zones combined)
+    const DEFAULT_TARGET_6_11 = 107376;
+    const DEFAULT_TARGET_12_59 = 543938;
+
+    let state = {
+      user: null,
+      profile: null, // { email, role: 'zone'|'officer'|'admin', zone: 1..10|null, display_name }
+      centers: [],
+      reports: [],
+      targets: {}, // { 0: { target_6_11, target_12_59 }, 1: ..., 10: ... }
+      currentGps: null,
+      refreshTimer: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const bnDigits = '০১২৩৪৫৬৭৮৯';
+    const toBn = (v) => String(v ?? '').replace(/\d/g, (d) => bnDigits[d]);
+    const fmtNum = (n) => toBn(Number(n || 0).toLocaleString('en-IN'));
+    const fmtPct = (ach, tgt) => {
+      if (!tgt || tgt <= 0) return '০.০%';
+      return toBn(((ach / tgt) * 100).toFixed(1)) + '%';
+    };
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function toast(msg, isErr = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    function normalizeEmail(raw) {
+      const u = raw.trim().toLowerCase();
+      if (u.includes('@')) return u;
+      return `${u}@dncc.local`;
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function mapLink(lat, lng, acc) {
+      if (lat == null || lng == null) return '—';
+      const url = `https://www.google.com/maps?q=${lat},${lng}`;
+      return `<a href="${url}" target="_blank" rel="noopener">📍 ম্যাপে দেখুন</a>${acc ? `<div class="muted">±${toBn(Math.round(acc))} মি.</div>` : ''}`;
+    }
+
+    // ======= AUTH =======
+    async function initSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        await loadUserAndApp(session.user);
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      clearInterval(state.refreshTimer);
+      $('loginView').classList.remove('hidden');
+      $('appView').classList.add('hidden');
+      $('userBadge').classList.add('hidden');
+      $('logoutBtn').classList.add('hidden');
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('loginError').textContent = '';
+      const email = normalizeEmail($('loginUser').value);
+      const password = $('loginPass').value;
+      $('loginBtn').disabled = true;
+      $('loginBtn').textContent = 'যাচাই হচ্ছে...';
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      $('loginBtn').disabled = false;
+      $('loginBtn').textContent = 'লগইন করুন';
+
+      if (error || !data?.user) {
+        $('loginError').textContent = 'ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।';
+        return;
+      }
+      await loadUserAndApp(data.user);
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      state.user = null;
+      state.profile = null;
+      showLogin();
+      toast('সফলভাবে লগআউট হয়েছে।');
+    });
+
+    async function loadUserAndApp(user) {
+      state.user = user;
+      const { data: prof, error } = await sb
+        .from('dashboard_users')
+        .select('*')
+        .ilike('email', user.email)
+        .maybeSingle();
+
+      if (error || !prof) {
+        toast('এই ইউজারের ড্যাশবোর্ড রোল সেট করা নেই। SQL সেটআপ চেক করুন।', true);
+        await sb.auth.signOut();
+        showLogin();
+        return;
+      }
+      state.profile = prof;
+
+      $('loginView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      $('userBadge').textContent = `${prof.display_name}`;
+      $('userBadge').classList.remove('hidden');
+      $('logoutBtn').classList.remove('hidden');
+
+      buildRoleUI();
+      await Promise.all([loadCenters(), loadTargets(), loadReports()]);
+      populateZoneFilters();
+      populateEntryWards();
+      renderAll();
+
+      clearInterval(state.refreshTimer);
+      state.refreshTimer = setInterval(() => {
+        if ($('autoRefreshChk')?.checked && !$('tabOverview').classList.contains('hidden')) {
+          loadReports(true);
+        }
+      }, 20000);
+    }
+
+    // ======= DATA LOADING (PAGINATED FOR 1,905+ CENTERS) =======
+    async function loadCenters() {
+      const all = [];
+      let from = 0;
+      const step = 1000;
+      while (true) {
+        const { data, error } = await sb
+          .from('centers')
+          .select('id, zone, ward, serial, name, workers')
+          .order('zone', { ascending: true })
+          .order('ward', { ascending: true })
+          .order('serial', { ascending: true })
+          .range(from, from + step - 1);
+        if (error) {
+          toast('কেন্দ্র তালিকা লোড হয়নি: ' + error.message, true);
+          break;
+        }
+        all.push(...(data || []));
+        if (!data || data.length < step) break;
+        from += step;
+      }
+      state.centers = all;
+    }
+
+    async function loadTargets() {
+      const { data } = await sb.from('campaign_targets').select('*');
+      const map = { 0: { target_6_11: DEFAULT_TARGET_6_11, target_12_59: DEFAULT_TARGET_12_59 } };
+      (data || []).forEach((r) => {
+        map[r.zone] = { target_6_11: Number(r.target_6_11 || 0), target_12_59: Number(r.target_12_59 || 0) };
+      });
+      state.targets = map;
+    }
+
+    async function loadReports(silent = false) {
+      const date = $('fltDate').value || $('entryDate').value || '2026-12-29';
+      const { data, error } = await sb
+        .from('center_reports')
+        .select('*')
+        .eq('campaign_date', date)
+        .order('updated_at', { ascending: false });
+
+      if (error) {
+        if (!silent) toast('রিপোর্ট লোড হয়নি: ' + error.message, true);
+        return;
+      }
+      state.reports = data || [];
+      if (!silent) toast('তথ্য আপডেট হয়েছে।');
+      renderAll();
+      syncSelectedCenterForm();
+    }
+
+    // ======= UI SETUP BY ROLE =======
+    function buildRoleUI() {
+      const p = state.profile;
+      const tabs = $('roleTabs');
+      tabs.innerHTML = '';
+
+      if (p.role === 'zone') {
+        $('zoneFormTitle').textContent = `${p.display_name} — টিকাকেন্দ্র জিও-হাজিরা ও রিপোর্ট জমা`;
+        tabs.innerHTML = `
+          <button class="tab-btn active" data-tab="tabZoneEntry">📍 হাজিরা ও রিপোর্ট জমা</button>
+          <button class="tab-btn" data-tab="tabOverview">📋 আমার জোনের রিপোর্ট</button>
+        `;
+        switchTab('tabZoneEntry');
+        $('fltZoneWrap').classList.add('hidden');
+        $('zoneSummaryCard').classList.add('hidden');
+        $('actionColHead').classList.add('hidden');
+        $('editTargetsBtn').classList.add('hidden');
+      } else {
+        const isAdmin = p.role === 'admin';
+        tabs.innerHTML = `
+          <button class="tab-btn active" data-tab="tabOverview">📊 সার্বিক ড্যাশবোর্ড ও রিপোর্ট</button>
+          ${isAdmin ? '<button class="tab-btn" data-tab="tabZoneEntry">➕ এডমিন রিপোর্ট এন্ট্রি</button>' : ''}
+        `;
+        switchTab('tabOverview');
+        $('fltZoneWrap').classList.remove('hidden');
+        $('zoneSummaryCard').classList.remove('hidden');
+        $('actionColHead').classList.toggle('hidden', !isAdmin);
+        $('editTargetsBtn').classList.toggle('hidden', !isAdmin);
+      }
+
+      tabs.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          switchTab(btn.dataset.tab);
+        });
+      });
+    }
+
+    function switchTab(id) {
+      $('tabZoneEntry').classList.toggle('hidden', id !== 'tabZoneEntry');
+      $('tabOverview').classList.toggle('hidden', id !== 'tabOverview');
+      renderAll();
+    }
+
+    // ======= ZONE ENTRY FORM =======
+    function getEditableZones() {
+      if (state.profile.role === 'zone') return [state.profile.zone];
+      return [...new Set(state.centers.map((c) => c.zone))].sort((a, b) => a - b);
+    }
+
+    function populateEntryWards() {
+      const zones = getEditableZones();
+      const wards = [...new Set(state.centers.filter((c) => zones.includes(c.zone)).map((c) => c.ward))].sort((a, b) => a - b);
+      const sel = $('entryWard');
+      sel.innerHTML = `<option value="">-- ওয়ার্ড নির্বাচন করুন --</option>` +
+        wards.map((w) => `<option value="${w}">ওয়ার্ড ${toBn(w)}</option>`).join('');
+      populateEntryCenters();
+    }
+
+    function populateEntryCenters() {
+      const w = Number($('entryWard').value);
+      const zones = getEditableZones();
+      const list = w
+        ? state.centers.filter((c) => zones.includes(c.zone) && c.ward === w)
+        : [];
+      const sel = $('entryCenter');
+      if (!w) {
+        sel.innerHTML = `<option value="">আগে ওয়ার্ড নির্বাচন করুন</option>`;
+      } else {
+        sel.innerHTML = `<option value="">-- টিকাকেন্দ্র নির্বাচন করুন (${toBn(list.length)}টি) --</option>` +
+          list.map((c) => {
+            const rep = state.reports.find((r) => Number(r.center_id) === Number(c.id));
+            const tag = rep ? (rep.status === 'completed' ? ' ✅ সম্পন্ন' : ' 🟡 চলমান') : '';
+            return `<option value="${c.id}">#${toBn(c.serial)} — ${esc(c.name)}${tag}</option>`;
+          }).join('');
+      }
+      syncSelectedCenterForm();
+    }
+
+    function syncSelectedCenterForm() {
+      const cid = Number($('entryCenter').value);
+      const badge = $('selectedCenterStatus');
+      if (!cid) {
+        badge.className = 'status-pill pill-none';
+        badge.textContent = 'কেন্দ্র নির্বাচন করুন';
+        return;
+      }
+      const rep = state.reports.find((r) => Number(r.center_id) === cid);
+      const center = state.centers.find((c) => Number(c.id) === cid);
+
+      if (rep) {
+        badge.className = 'status-pill ' + (rep.status === 'completed' ? 'pill-completed' : 'pill-running');
+        badge.textContent = rep.status === 'completed'
+          ? `সম্পন্ন (শেষ: ${fmtTime(rep.checkout_time)})`
+          : `চলমান (শুরু: ${fmtTime(rep.checkin_time)})`;
+        $('w1Name').value = rep.worker1_name || '';
+        $('w1Phone').value = rep.worker1_phone || '';
+        $('w2Name').value = rep.worker2_name || '';
+        $('w2Phone').value = rep.worker2_phone || '';
+        $('t6_11').value = rep.target_6_11 || '';
+        $('t12_59').value = rep.target_12_59 || '';
+        $('a6_11').value = rep.achieved_6_11 || '';
+        $('a12_59').value = rep.achieved_12_59 || '';
+        $('entryNotes').value = rep.notes || '';
+      } else {
+        badge.className = 'status-pill pill-none';
+        badge.textContent = 'এখনও শুরু হয়নি';
+        const w = Array.isArray(center?.workers) ? center.workers : [];
+        $('w1Name').value = (w[0]?.name || '').replace(/^[।\s]+/, '');
+        $('w1Phone').value = w[0]?.phone || '';
+        $('w2Name').value = (w[1]?.name || '').replace(/^[।\s]+/, '');
+        $('w2Phone').value = w[1]?.phone || '';
+        $('t6_11').value = '';
+        $('t12_59').value = '';
+        $('a6_11').value = '';
+        $('a12_59').value = '';
+        $('entryNotes').value = '';
+      }
+    }
+
+    $('entryWard').addEventListener('change', populateEntryCenters);
+    $('entryCenter').addEventListener('change', syncSelectedCenterForm);
+    $('entryDate').addEventListener('change', async () => {
+      $('fltDate').value = $('entryDate').value;
+      await loadReports();
+      populateEntryCenters();
+    });
+
+    // GPS Geolocation
+    function captureGps() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error('আপনার ব্রাউজারে GPS লোকেশন সাপোর্ট করে না।'));
+          return;
+        }
+        $('gpsStatus').innerHTML = '<strong>জিও লোকেশন (GPS):</strong> অবস্থান নির্ণয় করা হচ্ছে...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const g = {
+              lat: Number(pos.coords.latitude.toFixed(6)),
+              lng: Number(pos.coords.longitude.toFixed(6)),
+              acc: pos.coords.accuracy || null,
+            };
+            state.currentGps = g;
+            $('gpsStatus').innerHTML = `<strong>GPS প্রস্তুত:</strong> ${g.lat}, ${g.lng} (±${toBn(Math.round(g.acc || 0))} মি.) &nbsp; <a href="https://www.google.com/maps?q=${g.lat},${g.lng}" target="_blank" rel="noopener">ম্যাপে দেখুন</a>`;
+            resolve(g);
+          },
+          (err) => {
+            $('gpsStatus').innerHTML = `<strong style="color:var(--red);">GPS পাওয়া যায়নি।</strong> ব্রাউজারে Location অনুমতি অন করুন।`;
+            reject(err);
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+      });
+    }
+
+    $('getGpsBtn').addEventListener('click', () => {
+      captureGps().then(() => toast('জিও লোকেশন সফলভাবে নেওয়া হয়েছে!')).catch(() => toast('Location অনুমতি চালু করুন।', true));
+    });
+
+    async function submitCenterAction(mode) {
+      const cid = Number($('entryCenter').value);
+      if (!cid) return toast('দয়া করে একটি টিকাকেন্দ্র নির্বাচন করুন।', true);
+      const center = state.centers.find((c) => Number(c.id) === cid);
+      if (!center) return toast('কেন্দ্র খুঁজে পাওয়া যায়নি।', true);
+
+      const w1Name = $('w1Name').value.trim();
+      const w1Phone = $('w1Phone').value.trim();
+      if (!w1Name || !w1Phone) return toast('কর্মী ১-এর নাম ও মোবাইল নম্বর দিন।', true);
+
+      let gps = state.currentGps;
+      if (!gps) {
+        try {
+          gps = await captureGps();
+        } catch {
+          return toast('হাজিরার জন্য জিও লোকেশন (GPS) নেওয়া বাধ্যতামূলক।', true);
+        }
+      }
+
+      const date = $('entryDate').value || '2026-12-29';
+      const existing = state.reports.find((r) => Number(r.center_id) === cid);
+      const payload = {
+        center_id: center.id,
+        zone: center.zone,
+        ward: center.ward,
+        center_name: center.name,
+        campaign_date: date,
+        worker1_name: w1Name,
+        worker1_phone: w1Phone,
+        worker2_name: $('w2Name').value.trim(),
+        worker2_phone: $('w2Phone').value.trim(),
+        target_6_11: Number($('t6_11').value || 0),
+        target_12_59: Number($('t12_59').value || 0),
+        achieved_6_11: Number($('a6_11').value || 0),
+        achieved_12_59: Number($('a12_59').value || 0),
+        notes: $('entryNotes').value.trim(),
+        submitted_by: state.user.email,
+      };
+
+      const nowIso = new Date().toISOString();
+      if (mode === 'checkin') {
+        payload.status = existing?.status === 'completed' ? 'completed' : 'running';
+        payload.checkin_lat = gps.lat;
+        payload.checkin_lng = gps.lng;
+        payload.checkin_accuracy = gps.acc;
+        payload.checkin_time = nowIso;
+      } else {
+        if ($('a6_11').value === '' && $('a12_59').value === '') {
+          return toast('রিপোর্ট জমার সময় অর্জনের সংখ্যা দিন।', true);
+        }
+        payload.status = 'completed';
+        if (!existing?.checkin_time) {
+          payload.checkin_lat = gps.lat;
+          payload.checkin_lng = gps.lng;
+          payload.checkin_accuracy = gps.acc;
+          payload.checkin_time = nowIso;
+        }
+        payload.checkout_lat = gps.lat;
+        payload.checkout_lng = gps.lng;
+        payload.checkout_accuracy = gps.acc;
+        payload.checkout_time = nowIso;
+      }
+
+      const btn = mode === 'checkin' ? $('checkInBtn') : $('checkOutBtn');
+      btn.disabled = true;
+      const { error } = await sb
+        .from('center_reports')
+        .upsert(payload, { onConflict: 'center_id,campaign_date' });
+      btn.disabled = false;
+
+      if (error) {
+        toast('জমা হয়নি: ' + error.message, true);
+        return;
+      }
+
+      toast(mode === 'checkin' ? '✅ কেন্দ্র শুরু ও জিও-হাজিরা সম্পন্ন!' : '🎉 কেন্দ্র শেষ ও রিপোর্ট জমা হয়েছে!');
+      await loadReports(true);
+      populateEntryCenters();
+      $('entryCenter').value = String(cid);
+      syncSelectedCenterForm();
+    }
+
+    $('checkInBtn').addEventListener('click', () => submitCenterAction('checkin'));
+    $('checkOutBtn').addEventListener('click', () => submitCenterAction('checkout'));
+
+    // ======= FILTERS =======
+    function populateZoneFilters() {
+      const zSel = $('fltZone');
+      const zones = [...new Set(state.centers.map((c) => c.zone))].sort((a, b) => a - b);
+      zSel.innerHTML = `<option value="all">সব জোন</option>` +
+        zones.map((z) => `<option value="${z}">জোন ${toBn(z)}</option>`).join('');
+      populateWardFilter();
+    }
+
+    function populateWardFilter() {
+      const zVal = state.profile.role === 'zone' ? String(state.profile.zone) : $('fltZone').value;
+      const filtered = zVal === 'all' ? state.centers : state.centers.filter((c) => String(c.zone) === zVal);
+      const wards = [...new Set(filtered.map((c) => c.ward))].sort((a, b) => a - b);
+      const wSel = $('fltWard');
+      const prev = wSel.value;
+      wSel.innerHTML = `<option value="all">সব ওয়ার্ড</option>` +
+        wards.map((w) => `<option value="${w}">ওয়ার্ড ${toBn(w)}</option>`).join('');
+      if ([...wSel.options].some((o) => o.value === prev)) wSel.value = prev;
+    }
+
+    $('fltDate').addEventListener('change', async () => {
+      $('entryDate').value = $('fltDate').value;
+      await loadReports();
+    });
+    $('fltZone').addEventListener('change', () => { populateWardFilter(); renderAll(); });
+    $('fltWard').addEventListener('change', renderAll);
+    $('fltStatus').addEventListener('change', renderAll);
+    $('fltSearch').addEventListener('input', renderAll);
+    $('refreshBtn').addEventListener('click', () => loadReports(false));
+
+    // ======= TARGET CALCULATION =======
+    function getScopeTargets(zoneVal, wardVal, filteredReports) {
+      if (wardVal !== 'all') {
+        // Ward level: sum optional report-level targets if provided
+        const t6 = filteredReports.reduce((s, r) => s + Number(r.target_6_11 || 0), 0);
+        const t12 = filteredReports.reduce((s, r) => s + Number(r.target_12_59 || 0), 0);
+        return { t6, t12, label: `ওয়ার্ড ${toBn(wardVal)} লক্ষ্যমাত্রা` };
+      }
+      if (zoneVal !== 'all') {
+        const z = Number(zoneVal);
+        const zt = state.targets[z];
+        if (zt && (zt.target_6_11 > 0 || zt.target_12_59 > 0)) {
+          return { t6: zt.target_6_11, t12: zt.target_12_59, label: `জোন ${toBn(z)} লক্ষ্যমাত্রা` };
+        }
+        const t6 = filteredReports.reduce((s, r) => s + Number(r.target_6_11 || 0), 0);
+        const t12 = filteredReports.reduce((s, r) => s + Number(r.target_12_59 || 0), 0);
+        return { t6, t12, label: `জোন ${toBn(z)} (রিপোর্ট অনুযায়ী)` };
+      }
+      const overall = state.targets[0] || { target_6_11: DEFAULT_TARGET_6_11, target_12_59: DEFAULT_TARGET_12_59 };
+      return { t6: overall.target_6_11, t12: overall.target_12_59, label: 'সব জোন মিলিয়ে লক্ষ্যমাত্রা' };
+    }
+
+    // ======= RENDER =======
+    function getFilteredReports() {
+      const p = state.profile;
+      const zVal = p.role === 'zone' ? String(p.zone) : $('fltZone').value;
+      const wVal = $('fltWard').value;
+      const sVal = $('fltStatus').value;
+      const q = $('fltSearch').value.trim().toLowerCase();
+
+      return state.reports.filter((r) => {
+        if (zVal !== 'all' && String(r.zone) !== zVal) return false;
+        if (wVal !== 'all' && String(r.ward) !== wVal) return false;
+        if (sVal !== 'all' && r.status !== sVal) return false;
+        if (q) {
+          const hay = `${r.center_name} ${r.worker1_name} ${r.worker1_phone} ${r.worker2_name} ${r.worker2_phone}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function kpiHtml(label, val, sub, cls = '', pct = null) {
+      const bar = pct !== null
+        ? `<div class="prog"><span style="width:${Math.min(100, Math.max(0, pct))}%"></span></div>`
+        : '';
+      return `<div class="kpi ${cls}">
+        <div class="kpi-label">${label}</div>
+        <div class="kpi-val">${val}</div>
+        <div class="kpi-sub">${sub}</div>
+        ${bar}
+      </div>`;
+    }
+
+    function renderAll() {
+      if (!state.profile) return;
+      const p = state.profile;
+      const isZone = p.role === 'zone';
+      const isAdmin = p.role === 'admin';
+
+      const zVal = isZone ? String(p.zone) : $('fltZone').value;
+      const wVal = $('fltWard').value;
+      const scopeCenters = state.centers.filter((c) => {
+        if (zVal !== 'all' && String(c.zone) !== zVal) return false;
+        if (wVal !== 'all' && String(c.ward) !== wVal) return false;
+        return true;
+      });
+      const reports = getFilteredReports();
+
+      const running = reports.filter((r) => r.status === 'running').length;
+      const completed = reports.filter((r) => r.status === 'completed').length;
+      const a6 = reports.reduce((s, r) => s + Number(r.achieved_6_11 || 0), 0);
+      const a12 = reports.reduce((s, r) => s + Number(r.achieved_12_59 || 0), 0);
+      const aTot = a6 + a12;
+      const { t6, t12 } = getScopeTargets(zVal, wVal, reports);
+      const tTot = t6 + t12;
+
+      const p6 = t6 > 0 ? (a6 / t6) * 100 : 0;
+      const p12 = t12 > 0 ? (a12 / t12) * 100 : 0;
+      const pTot = tTot > 0 ? (aTot / tTot) * 100 : 0;
+
+      const cards = [
+        kpiHtml('চলমান টিকাকেন্দ্র', fmtNum(running + completed), `মোট কেন্দ্র: ${fmtNum(scopeCenters.length)} | চলমান: ${fmtNum(running)} | সম্পন্ন: ${fmtNum(completed)}`, 'gold', scopeCenters.length ? ((running + completed) / scopeCenters.length) * 100 : 0),
+        kpiHtml('৬ মাস – ১ বছরের কম (নীল)', fmtNum(a6), `লক্ষ্যমাত্রা: ${fmtNum(t6)} | অর্জন: <strong>${fmtPct(a6, t6)}</strong>`, 'blue', p6),
+        kpiHtml('১ বছর – ৫ বছরের কম (লাল)', fmtNum(a12), `লক্ষ্যমাত্রা: ${fmtNum(t12)} | অর্জন: <strong>${fmtPct(a12, t12)}</strong>`, 'red', p12),
+        kpiHtml('সর্বমোট অর্জন ও শতকরা', fmtNum(aTot), `লক্ষ্যমাত্রা: ${fmtNum(tTot)} | অর্জন: <strong>${fmtPct(aTot, tTot)}</strong>`, '', pTot),
+      ].join('');
+      $('mainKpis').innerHTML = cards;
+
+      if (isZone || isAdmin) {
+        const zReps = state.reports.filter((r) => isZone ? Number(r.zone) === Number(p.zone) : true);
+        const zCents = state.centers.filter((c) => isZone ? Number(c.zone) === Number(p.zone) : true);
+        const zr = zReps.filter((r) => r.status === 'running').length;
+        const zc = zReps.filter((r) => r.status === 'completed').length;
+        const za6 = zReps.reduce((s, r) => s + Number(r.achieved_6_11 || 0), 0);
+        const za12 = zReps.reduce((s, r) => s + Number(r.achieved_12_59 || 0), 0);
+        $('zoneMiniKpis').innerHTML = [
+          kpiHtml('মোট কেন্দ্র', fmtNum(zCents.length), isZone ? `জোন ${toBn(p.zone)}` : 'সকল জোন', ''),
+          kpiHtml('চলমান কেন্দ্র', fmtNum(zr), 'জিও-হাজিরা জমা হয়েছে', 'gold'),
+          kpiHtml('সম্পন্ন রিপোর্ট', fmtNum(zc), 'কেন্দ্র শেষ ও রিপোর্ট জমা', ''),
+          kpiHtml('মোট অর্জন', fmtNum(za6 + za12), `নীল: ${fmtNum(za6)} | লাল: ${fmtNum(za12)}`, 'blue'),
+        ].join('');
+      }
+
+      // Zone Summary Table (Officer/Admin)
+      if (!isZone) {
+        const zones = [...new Set(state.centers.map((c) => c.zone))].sort((a, b) => a - b);
+        $('zoneSummaryBody').innerHTML = zones.map((z) => {
+          const zcAll = state.centers.filter((c) => c.zone === z).length;
+          const zrList = state.reports.filter((r) => r.zone === z);
+          const zRun = zrList.filter((r) => r.status === 'running').length;
+          const zDone = zrList.filter((r) => r.status === 'completed').length;
+          const z6 = zrList.reduce((s, r) => s + Number(r.achieved_6_11 || 0), 0);
+          const z12 = zrList.reduce((s, r) => s + Number(r.achieved_12_59 || 0), 0);
+          const zTot = z6 + z12;
+          const zt = state.targets[z] || { target_6_11: 0, target_12_59: 0 };
+          const zTgt = (zt.target_6_11 || 0) + (zt.target_12_59 || 0);
+          return `<tr>
+            <td><strong>জোন ${toBn(z)}</strong></td>
+            <td>${fmtNum(zcAll)}</td>
+            <td>${fmtNum(zRun)}</td>
+            <td>${fmtNum(zDone)}</td>
+            <td>${fmtNum(z6)}</td>
+            <td>${fmtNum(z12)}</td>
+            <td><strong>${fmtNum(zTot)}</strong></td>
+            <td>${zTgt > 0 ? fmtNum(zTgt) : '—'}</td>
+            <td><strong>${zTgt > 0 ? fmtPct(zTot, zTgt) : '—'}</strong></td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Detailed Reports Table
+      $('reportCountLbl').textContent = `মোট ${fmtNum(reports.length)}টি রেকর্ড`;
+      if (!reports.length) {
+        $('reportsBody').innerHTML = `<tr><td colspan="${isAdmin ? 9 : 8}" style="text-align:center; padding:22px; color:var(--muted);">এই তারিখে বা ফিল্টারে এখনও কোনো হাজিরা বা রিপোর্ট পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      $('reportsBody').innerHTML = reports.map((r) => {
+        const w2 = r.worker2_name ? `<br/>২. ${esc(r.worker2_name)} (${esc(r.worker2_phone || '—')})` : '';
+        const pill = r.status === 'completed'
+          ? '<span class="status-pill pill-completed">সম্পন্ন</span>'
+          : '<span class="status-pill pill-running">চলমান</span>';
+        const actions = isAdmin
+          ? `<td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="openEditModal(${r.id})">এডিট</button>
+                <button class="btn btn-red btn-sm" onclick="deleteReport(${r.id})">ডিলিট</button>
+              </div>
+            </td>`
+          : '';
+        return `<tr>
+          <td><strong>জোন ${toBn(r.zone)}</strong><br/>ওয়ার্ড ${toBn(r.ward)}</td>
+          <td><strong>${esc(r.center_name)}</strong>${r.notes ? `<div class="muted">${esc(r.notes)}</div>` : ''}</td>
+          <td>১. ${esc(r.worker1_name)} (${esc(r.worker1_phone)})${w2}</td>
+          <td>${pill}</td>
+          <td>${fmtTime(r.checkin_time)}<br/>${mapLink(r.checkin_lat, r.checkin_lng, r.checkin_accuracy)}</td>
+          <td>${fmtTime(r.checkout_time)}<br/>${mapLink(r.checkout_lat, r.checkout_lng, r.checkout_accuracy)}</td>
+          <td>নীল: ${fmtNum(r.target_6_11)}<br/>লাল: ${fmtNum(r.target_12_59)}</td>
+          <td><strong>নীল: ${fmtNum(r.achieved_6_11)}</strong><br/><strong>লাল: ${fmtNum(r.achieved_12_59)}</strong><div class="muted">মোট: ${fmtNum(Number(r.achieved_6_11||0)+Number(r.achieved_12_59||0))}</div></td>
+          ${actions}
+        </tr>`;
+      }).join('');
+    }
+
+    // ======= ADMIN EDIT & DELETE =======
+    window.openEditModal = function (id) {
+      const r = state.reports.find((x) => Number(x.id) === Number(id));
+      if (!r) return;
+      $('editId').value = r.id;
+      $('editCenterLabel').textContent = `জোন ${toBn(r.zone)}, ওয়ার্ড ${toBn(r.ward)} — ${r.center_name}`;
+      $('editStatus').value = r.status;
+      $('editNotes').value = r.notes || '';
+      $('editW1Name').value = r.worker1_name || '';
+      $('editW1Phone').value = r.worker1_phone || '';
+      $('editW2Name').value = r.worker2_name || '';
+      $('editW2Phone').value = r.worker2_phone || '';
+      $('editT6').value = r.target_6_11 || 0;
+      $('editA6').value = r.achieved_6_11 || 0;
+      $('editT12').value = r.target_12_59 || 0;
+      $('editA12').value = r.achieved_12_59 || 0;
+      openModal('editModal');
+    };
+
+    $('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = Number($('editId').value);
+      const { error } = await sb.from('center_reports').update({
+        status: $('editStatus').value,
+        notes: $('editNotes').value.trim(),
+        worker1_name: $('editW1Name').value.trim(),
+        worker1_phone: $('editW1Phone').value.trim(),
+        worker2_name: $('editW2Name').value.trim(),
+        worker2_phone: $('editW2Phone').value.trim(),
+        target_6_11: Number($('editT6').value || 0),
+        achieved_6_11: Number($('editA6').value || 0),
+        target_12_59: Number($('editT12').value || 0),
+        achieved_12_59: Number($('editA12').value || 0),
+      }).eq('id', id);
+
+      if (error) return toast('আপডেট হয়নি: ' + error.message, true);
+      closeModal('editModal');
+      toast('রিপোর্ট সফলভাবে আপডেট হয়েছে!');
+      await loadReports(true);
+    });
+
+    window.deleteReport = async function (id) {
+      if (!confirm('এই রিপোর্টটি স্থায়ীভাবে মুছে ফেলতে চান?')) return;
+      const { error } = await sb.from('center_reports').delete().eq('id', id);
+      if (error) return toast('ডিলিট হয়নি: ' + error.message, true);
+      toast('রিপোর্ট মুছে ফেলা হয়েছে।');
+      await loadReports(true);
+    };
+
+    // ======= ADMIN TARGETS EDITOR =======
+    $('editTargetsBtn').addEventListener('click', () => {
+      let html = '';
+      for (let z = 0; z <= 10; z++) {
+        const cur = state.targets[z] || { target_6_11: 0, target_12_59: 0 };
+        const label = z === 0 ? 'সব জোন মিলিয়ে মোট লক্ষ্যমাত্রা' : `জোন ${toBn(z)}`;
+        html += `<div class="form-grid-2" style="padding:8px 0; border-bottom:1px solid #e6efe9; align-items:end;">
+          <div class="field" style="margin-bottom:0;">
+            <label>${label} (৬–১১ মাস)</label>
+            <input type="number" class="input tgt-inp" data-zone="${z}" data-key="target_6_11" value="${cur.target_6_11}" min="0" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>${label} (১–৫ বছর)</label>
+            <input type="number" class="input tgt-inp" data-zone="${z}" data-key="target_12_59" value="${cur.target_12_59}" min="0" />
+          </div>
+        </div>`;
+      }
+      $('targetsFormList').innerHTML = html;
+      openModal('targetsModal');
+    });
+
+    $('saveTargetsBtn').addEventListener('click', async () => {
+      const rows = {};
+      document.querySelectorAll('.tgt-inp').forEach((inp) => {
+        const z = Number(inp.dataset.zone);
+        if (!rows[z]) rows[z] = { zone: z, target_6_11: 0, target_12_59: 0 };
+        rows[z][inp.dataset.key] = Number(inp.value || 0);
+      });
+      const payload = Object.values(rows);
+      const { error } = await sb.from('campaign_targets').upsert(payload, { onConflict: 'zone' });
+      if (error) return toast('সংরক্ষণ হয়নি: ' + error.message, true);
+      await loadTargets();
+      renderAll();
+      closeModal('targetsModal');
+      toast('লক্ষ্যমাত্রা সফলভাবে সংরক্ষণ হয়েছে!');
+    });
+
+    // ======= CSV EXPORT =======
+    $('csvBtn').addEventListener('click', () => {
+      const reps = getFilteredReports();
+      if (!reps.length) return toast('ডাউনলোড করার মতো কোনো রিপোর্ট নেই।', true);
+      const headers = ['Date','Zone','Ward','Center','Status','Worker1','Phone1','Worker2','Phone2','CheckInTime','CheckInLat','CheckInLng','CheckOutTime','CheckOutLat','CheckOutLng','Target_6_11','Target_12_59','Achieved_6_11','Achieved_12_59','Notes'];
+      const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.join(',')];
+      reps.forEach((r) => {
+        lines.push([
+          r.campaign_date, r.zone, r.ward, r.center_name, r.status,
+          r.worker1_name, r.worker1_phone, r.worker2_name, r.worker2_phone,
+          r.checkin_time, r.checkin_lat, r.checkin_lng,
+          r.checkout_time, r.checkout_lat, r.checkout_lng,
+          r.target_6_11, r.target_12_59, r.achieved_6_11, r.achieved_12_59, r.notes
+        ].map(escCsv).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dncc_vitamin_a_reports_${$('fltDate').value || '2026-12-29'}.csv`;
+      a.click();
+    });
+
+    initSession();
+  </script>
+</body>
+</html>
