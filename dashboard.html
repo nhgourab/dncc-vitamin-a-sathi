@@ -482,61 +482,68 @@
           <button type="button" class="btn btn-primary btn-sm" id="getGpsBtn">📍 বর্তমান লোকেশন নিন</button>
         </div>
 
-        <!-- WORKERS -->
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="w1Name">কর্মী ১-এর নাম</label>
-            <input type="text" id="w1Name" class="input" placeholder="প্রথম কর্মীর নাম" />
-          </div>
-          <div class="field">
-            <label for="w1Phone">কর্মী ১-এর মোবাইল নম্বর</label>
-            <input type="tel" id="w1Phone" class="input" placeholder="01XXXXXXXXX" />
-          </div>
-          <div class="field">
-            <label for="w2Name">কর্মী ২-এর নাম (ঐচ্ছিক)</label>
-            <input type="text" id="w2Name" class="input" placeholder="দ্বিতীয় কর্মীর নাম" />
-          </div>
-          <div class="field">
-            <label for="w2Phone">কর্মী ২-এর মোবাইল নম্বর (ঐচ্ছিক)</label>
-            <input type="tel" id="w2Phone" class="input" placeholder="01XXXXXXXXX" />
-          </div>
+        <div id="entryFlowHint" style="background:#f1f5f9; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:0.85rem; color:#334155; margin-bottom:14px;">
+          প্রথম হাজিরায় কোনো তথ্য লাগবে না—শুধু <strong>ওয়ার্ড</strong> ও <strong>কেন্দ্র</strong> নির্বাচন করে <strong>জিও লোকেশন</strong> সাবমিট করুন। টিকাদান শেষে আবার ঐ কেন্দ্র সিলেক্ট করলে রিপোর্ট ফর্ম চালু হবে।
         </div>
 
-        <!-- TARGETS (OPTIONAL) & ACHIEVEMENT -->
-        <div class="form-grid-2" style="margin-bottom:14px;">
-          <div class="blue-box">
-            <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">৬ মাস থেকে ১ বছরের কম শিশু (নীল)</div>
+        <!-- REPORT FIELDS (SHOWN ONLY AT CHECK-OUT / REPORT SUBMISSION) -->
+        <div id="reportFieldsWrap" class="hidden">
+          <!-- WORKERS -->
+          <div class="form-grid-2">
             <div class="field">
-              <label for="t6_11">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
-              <input type="number" id="t6_11" class="input" min="0" placeholder="0" />
+              <label for="w1Name">কর্মী ১-এর নাম</label>
+              <input type="text" id="w1Name" class="input" placeholder="প্রথম কর্মীর নাম" />
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="a6_11">অর্জন (রিপোর্ট জমার সময়)</label>
-              <input type="number" id="a6_11" class="input" min="0" placeholder="0" />
+            <div class="field">
+              <label for="w1Phone">কর্মী ১-এর মোবাইল নম্বর</label>
+              <input type="tel" id="w1Phone" class="input" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="field">
+              <label for="w2Name">কর্মী ২-এর নাম (ঐচ্ছিক)</label>
+              <input type="text" id="w2Name" class="input" placeholder="দ্বিতীয় কর্মীর নাম" />
+            </div>
+            <div class="field">
+              <label for="w2Phone">কর্মী ২-এর মোবাইল নম্বর (ঐচ্ছিক)</label>
+              <input type="tel" id="w2Phone" class="input" placeholder="01XXXXXXXXX" />
             </div>
           </div>
 
-          <div class="red-box">
-            <div style="font-weight:700; color:var(--red); margin-bottom:8px;">১ বছর থেকে ৫ বছরের কম শিশু (লাল)</div>
-            <div class="field">
-              <label for="t12_59">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
-              <input type="number" id="t12_59" class="input" min="0" placeholder="0" />
+          <!-- TARGETS (OPTIONAL) & ACHIEVEMENT -->
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div class="blue-box">
+              <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">৬ মাস থেকে ১ বছরের কম শিশু (নীল)</div>
+              <div class="field">
+                <label for="t6_11">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
+                <input type="number" id="t6_11" class="input" min="0" placeholder="0" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="a6_11">অর্জন (রিপোর্ট জমার সময়)</label>
+                <input type="number" id="a6_11" class="input" min="0" placeholder="0" />
+              </div>
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="a12_59">অর্জন (রিপোর্ট জমার সময়)</label>
-              <input type="number" id="a12_59" class="input" min="0" placeholder="0" />
+
+            <div class="red-box">
+              <div style="font-weight:700; color:var(--red); margin-bottom:8px;">১ বছর থেকে ৫ বছরের কম শিশু (লাল)</div>
+              <div class="field">
+                <label for="t12_59">লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
+                <input type="number" id="t12_59" class="input" min="0" placeholder="0" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="a12_59">অর্জন (রিপোর্ট জমার সময়)</label>
+                <input type="number" id="a12_59" class="input" min="0" placeholder="0" />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="entryNotes">মন্তব্য (ঐচ্ছিক)</label>
-          <input type="text" id="entryNotes" class="input" placeholder="যেকোনো জরুরি তথ্য বা মন্তব্য" />
+          <div class="field">
+            <label for="entryNotes">মন্তব্য (ঐচ্ছিক)</label>
+            <input type="text" id="entryNotes" class="input" placeholder="যেকোনো জরুরি তথ্য বা মন্তব্য" />
+          </div>
         </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" id="checkInBtn">▶ কেন্দ্র শুরু (জিও-হাজিরা)</button>
-          <button type="button" class="btn btn-primary" id="checkOutBtn">✔ কেন্দ্র শেষ ও রিপোর্ট জমা</button>
+          <button type="button" class="btn btn-gold" id="checkInBtn">▶ প্রথম হাজিরা সাবমিট (কেন্দ্র শুরু)</button>
+          <button type="button" class="btn btn-primary hidden" id="checkOutBtn">✔ কেন্দ্র শেষ ও রিপোর্ট জমা</button>
         </div>
       </div>
     </section>
@@ -991,39 +998,83 @@
       syncSelectedCenterForm();
     }
 
+    function resetGpsDisplay() {
+      state.currentGps = null;
+      $('gpsStatus').innerHTML = '<strong>জিও লোকেশন (GPS):</strong> এখনও নেওয়া হয়নি।';
+    }
+
     function syncSelectedCenterForm() {
       const cid = Number($('entryCenter').value);
       const badge = $('selectedCenterStatus');
+      const hint = $('entryFlowHint');
+      const reportWrap = $('reportFieldsWrap');
+      const inBtn = $('checkInBtn');
+      const outBtn = $('checkOutBtn');
+
       if (!cid) {
         badge.className = 'status-pill pill-none';
         badge.textContent = 'কেন্দ্র নির্বাচন করুন';
+        reportWrap.classList.add('hidden');
+        inBtn.classList.remove('hidden');
+        outBtn.classList.add('hidden');
+        hint.style.background = '#f1f5f9';
+        hint.style.borderColor = '#e2e8f0';
+        hint.style.color = '#334155';
+        hint.innerHTML = 'প্রথম হাজিরায় কোনো তথ্য লাগবে না—শুধু <strong>ওয়ার্ড</strong> ও <strong>কেন্দ্র</strong> নির্বাচন করে <strong>জিও লোকেশন</strong> সাবমিট করুন। টিকাদান শেষে আবার ঐ কেন্দ্র সিলেক্ট করলে রিপোর্ট ফর্ম চালু হবে।';
         return;
       }
+
       const rep = state.reports.find((r) => Number(r.center_id) === cid);
       const center = state.centers.find((c) => Number(c.id) === cid);
 
       if (rep) {
-        badge.className = 'status-pill ' + (rep.status === 'completed' ? 'pill-completed' : 'pill-running');
-        badge.textContent = rep.status === 'completed'
+        const isDone = rep.status === 'completed';
+        badge.className = 'status-pill ' + (isDone ? 'pill-completed' : 'pill-running');
+        badge.textContent = isDone
           ? `সম্পন্ন (শেষ: ${fmtTime(rep.checkout_time)})`
           : `চলমান (শুরু: ${fmtTime(rep.checkin_time)})`;
-        $('w1Name').value = rep.worker1_name || '';
-        $('w1Phone').value = rep.worker1_phone || '';
-        $('w2Name').value = rep.worker2_name || '';
-        $('w2Phone').value = rep.worker2_phone || '';
+
+        // Show report form for checkout/report submission
+        reportWrap.classList.remove('hidden');
+        inBtn.classList.add('hidden');
+        outBtn.classList.remove('hidden');
+        outBtn.textContent = isDone ? '✔ রিপোর্ট আপডেট ও জিও লোকেশন জমা' : '✔ কেন্দ্র শেষ ও রিপোর্ট জমা';
+
+        hint.style.background = isDone ? '#ecfdf5' : '#fffbeb';
+        hint.style.borderColor = isDone ? '#a7f3d0' : '#fde68a';
+        hint.style.color = isDone ? '#065f46' : '#92400e';
+        const gpsIn = rep.checkin_lat && rep.checkin_lng ? mapLink(rep.checkin_lat, rep.checkin_lng, rep.checkin_accuracy) : 'নেই';
+        hint.innerHTML = isDone
+          ? `এই কেন্দ্রের রিপোর্ট <strong>${fmtTime(rep.checkout_time)}</strong> এ জমা হয়েছে। প্রয়োজনে নিচে তথ্য সংশোধন করে আবার সাবমিট করতে পারেন।`
+          : `প্রথম হাজিরা সম্পন্ন হয়েছে (<strong>${fmtTime(rep.checkin_time)}</strong> • ${gpsIn})। এখন টিকাদান শেষে নিচের রিপোর্ট পূরণ করে <strong>জিও লোকেশন সহ</strong> জমা দিন।`;
+
+        const w = Array.isArray(center?.workers) ? center.workers : [];
+        $('w1Name').value = rep.worker1_name || (w[0]?.name || '').replace(/^[।\s]+/, '');
+        $('w1Phone').value = rep.worker1_phone || w[0]?.phone || '';
+        $('w2Name').value = rep.worker2_name || (w[1]?.name || '').replace(/^[।\s]+/, '');
+        $('w2Phone').value = rep.worker2_phone || w[1]?.phone || '';
         $('t6_11').value = rep.target_6_11 || '';
         $('t12_59').value = rep.target_12_59 || '';
         $('a6_11').value = rep.achieved_6_11 || '';
         $('a12_59').value = rep.achieved_12_59 || '';
         $('entryNotes').value = rep.notes || '';
       } else {
+        // First check-in: ONLY Ward + Center + GPS
         badge.className = 'status-pill pill-none';
-        badge.textContent = 'এখনও শুরু হয়নি';
-        const w = Array.isArray(center?.workers) ? center.workers : [];
-        $('w1Name').value = (w[0]?.name || '').replace(/^[।\s]+/, '');
-        $('w1Phone').value = w[0]?.phone || '';
-        $('w2Name').value = (w[1]?.name || '').replace(/^[।\s]+/, '');
-        $('w2Phone').value = w[1]?.phone || '';
+        badge.textContent = 'প্রথম হাজিরা বাকি';
+        reportWrap.classList.add('hidden');
+        inBtn.classList.remove('hidden');
+        outBtn.classList.add('hidden');
+
+        hint.style.background = '#eff6ff';
+        hint.style.borderColor = '#bfdbfe';
+        hint.style.color = '#1e3a8a';
+        hint.innerHTML = '<strong>ধাপ ১ (প্রথম হাজিরা):</strong> কোনো নাম, মোবাইল বা সংখ্যা লিখতে হবে না। শুধু নিচের বাটনে ক্লিক করে <strong>জিও লোকেশন সহ</strong> কেন্দ্র শুরু করুন।';
+
+        $('w1Name').value = '';
+        $('w1Phone').value = '';
+        $('w2Name').value = '';
+        $('w2Phone').value = '';
         $('t6_11').value = '';
         $('t12_59').value = '';
         $('a6_11').value = '';
@@ -1074,65 +1125,96 @@
 
     async function submitCenterAction(mode) {
       const cid = Number($('entryCenter').value);
-      if (!cid) return toast('দয়া করে একটি টিকাকেন্দ্র নির্বাচন করুন।', true);
+      if (!cid) return toast('দয়া করে আগে ওয়ার্ড ও টিকাকেন্দ্র নির্বাচন করুন।', true);
       const center = state.centers.find((c) => Number(c.id) === cid);
       if (!center) return toast('কেন্দ্র খুঁজে পাওয়া যায়নি।', true);
 
-      const w1Name = $('w1Name').value.trim();
-      const w1Phone = $('w1Phone').value.trim();
-      if (!w1Name || !w1Phone) return toast('কর্মী ১-এর নাম ও মোবাইল নম্বর দিন।', true);
+      const date = $('entryDate').value || '2026-12-29';
+      const existing = state.reports.find((r) => Number(r.center_id) === cid);
 
+      // For checkout/report submission, validate worker & achievement fields
+      let w1Name = '';
+      let w1Phone = '';
+      if (mode === 'checkout') {
+        w1Name = $('w1Name').value.trim();
+        w1Phone = $('w1Phone').value.trim();
+        if (!w1Name || !w1Phone) return toast('রিপোর্ট জমার জন্য কর্মী ১-এর নাম ও মোবাইল নম্বর দিন।', true);
+        if ($('a6_11').value === '' && $('a12_59').value === '') {
+          return toast('রিপোর্ট জমার সময় অর্জনের সংখ্যা দিন।', true);
+        }
+      }
+
+      // Require GPS geolocation for both check-in and check-out
       let gps = state.currentGps;
       if (!gps) {
         try {
           gps = await captureGps();
         } catch {
-          return toast('হাজিরার জন্য জিও লোকেশন (GPS) নেওয়া বাধ্যতামূলক।', true);
+          return toast('সাবমিট করার জন্য জিও লোকেশন (GPS) নেওয়া বাধ্যতামূলক।', true);
         }
       }
 
-      const date = $('entryDate').value || '2026-12-29';
-      const existing = state.reports.find((r) => Number(r.center_id) === cid);
-      const payload = {
-        center_id: center.id,
-        zone: center.zone,
-        ward: center.ward,
-        center_name: center.name,
-        campaign_date: date,
-        worker1_name: w1Name,
-        worker1_phone: w1Phone,
-        worker2_name: $('w2Name').value.trim(),
-        worker2_phone: $('w2Phone').value.trim(),
-        target_6_11: Number($('t6_11').value || 0),
-        target_12_59: Number($('t12_59').value || 0),
-        achieved_6_11: Number($('a6_11').value || 0),
-        achieved_12_59: Number($('a12_59').value || 0),
-        notes: $('entryNotes').value.trim(),
-        submitted_by: state.user.email,
-      };
-
       const nowIso = new Date().toISOString();
+      let payload;
       if (mode === 'checkin') {
-        payload.status = existing?.status === 'completed' ? 'completed' : 'running';
-        payload.checkin_lat = gps.lat;
-        payload.checkin_lng = gps.lng;
-        payload.checkin_accuracy = gps.acc;
-        payload.checkin_time = nowIso;
+        // First check-in: ONLY Ward + Center + GPS (no worker/target/achievement needed)
+        payload = {
+          center_id: center.id,
+          zone: center.zone,
+          ward: center.ward,
+          center_name: center.name,
+          campaign_date: date,
+          status: existing?.status === 'completed' ? 'completed' : 'running',
+          worker1_name: existing?.worker1_name || '',
+          worker1_phone: existing?.worker1_phone || '',
+          worker2_name: existing?.worker2_name || '',
+          worker2_phone: existing?.worker2_phone || '',
+          target_6_11: existing?.target_6_11 || 0,
+          target_12_59: existing?.target_12_59 || 0,
+          achieved_6_11: existing?.achieved_6_11 || 0,
+          achieved_12_59: existing?.achieved_12_59 || 0,
+          notes: existing?.notes || '',
+          checkin_lat: gps.lat,
+          checkin_lng: gps.lng,
+          checkin_accuracy: gps.acc,
+          checkin_time: nowIso,
+          submitted_by: state.user.email,
+        };
       } else {
-        if ($('a6_11').value === '' && $('a12_59').value === '') {
-          return toast('রিপোর্ট জমার সময় অর্জনের সংখ্যা দিন।', true);
-        }
-        payload.status = 'completed';
-        if (!existing?.checkin_time) {
+        // Check-out / Report submission with GPS
+        payload = {
+          center_id: center.id,
+          zone: center.zone,
+          ward: center.ward,
+          center_name: center.name,
+          campaign_date: date,
+          status: 'completed',
+          worker1_name: w1Name,
+          worker1_phone: w1Phone,
+          worker2_name: $('w2Name').value.trim(),
+          worker2_phone: $('w2Phone').value.trim(),
+          target_6_11: Number($('t6_11').value || 0),
+          target_12_59: Number($('t12_59').value || 0),
+          achieved_6_11: Number($('a6_11').value || 0),
+          achieved_12_59: Number($('a12_59').value || 0),
+          notes: $('entryNotes').value.trim(),
+          checkout_lat: gps.lat,
+          checkout_lng: gps.lng,
+          checkout_accuracy: gps.acc,
+          checkout_time: nowIso,
+          submitted_by: state.user.email,
+        };
+        if (existing?.checkin_time) {
+          payload.checkin_lat = existing.checkin_lat;
+          payload.checkin_lng = existing.checkin_lng;
+          payload.checkin_accuracy = existing.checkin_accuracy;
+          payload.checkin_time = existing.checkin_time;
+        } else {
           payload.checkin_lat = gps.lat;
           payload.checkin_lng = gps.lng;
           payload.checkin_accuracy = gps.acc;
           payload.checkin_time = nowIso;
         }
-        payload.checkout_lat = gps.lat;
-        payload.checkout_lng = gps.lng;
-        payload.checkout_accuracy = gps.acc;
-        payload.checkout_time = nowIso;
       }
 
       const btn = mode === 'checkin' ? $('checkInBtn') : $('checkOutBtn');
@@ -1147,7 +1229,8 @@
         return;
       }
 
-      toast(mode === 'checkin' ? '✅ কেন্দ্র শুরু ও জিও-হাজিরা সম্পন্ন!' : '🎉 কেন্দ্র শেষ ও রিপোর্ট জমা হয়েছে!');
+      resetGpsDisplay();
+      toast(mode === 'checkin' ? '✅ প্রথম হাজিরা (জিও লোকেশন) সম্পন্ন!' : '🎉 রিপোর্ট ও শেষ হাজিরা জমা হয়েছে!');
       await loadReports(true);
       populateEntryCenters();
       $('entryCenter').value = String(cid);
@@ -1341,7 +1424,7 @@
         return `<tr>
           <td><strong>জোন ${toBn(r.zone)}</strong><br/>ওয়ার্ড ${toBn(r.ward)}</td>
           <td><strong>${esc(r.center_name)}</strong>${r.notes ? `<div class="muted">${esc(r.notes)}</div>` : ''}</td>
-          <td>১. ${esc(r.worker1_name)} (${esc(r.worker1_phone)})${w2}</td>
+          <td>${r.worker1_name ? `১. ${esc(r.worker1_name)}${r.worker1_phone ? ` (${esc(r.worker1_phone)})` : ''}${w2}` : '<span class="muted">রিপোর্ট জমার সময় যুক্ত হবে</span>'}</td>
           <td>${pill}</td>
           <td>${fmtTime(r.checkin_time)}<br/>${mapLink(r.checkin_lat, r.checkin_lng, r.checkin_accuracy)}</td>
           <td>${fmtTime(r.checkout_time)}<br/>${mapLink(r.checkout_lat, r.checkout_lng, r.checkout_accuracy)}</td>
